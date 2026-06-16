@@ -14,7 +14,7 @@ addItem.addEventListener("click", () => {
   const li = document.createElement("li");
  const itemTextNode = document.createTextNode(itemText);
  li.appendChild(itemTextNode);
- //addItem.addEventListener()
+
 
 
 
@@ -25,23 +25,19 @@ addItem.addEventListener("click", () => {
  removeButton.addEventListener("click", () => li.remove());
  li.appendChild(removeButton);
 
+ //Edit button
+
  const editButton = document.createElement("button");
  editButton.textContent = "Edit";
- editButton.addEventListener("click", () => {});
+ editButton.addEventListener("click", () => {
+  const newText = prompt("Edit item:", itemTextNode.nodeValue);
+  if(newText && newText !== "") {
+  itemTextNode.nodeValue = newText;
+  }
+
+ });
  li.appendChild(editButton);
+shoppingList.appendChild(li);
 
 
-
-
-
-
-
-
-  shoppingList.appendChild(li);
-
-
-  
-
-
-
-});
+  });
